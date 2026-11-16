@@ -141,18 +141,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ machineId, isOpen,
   // Resolve product image for visual presentation
   const orderProductImage = order?.product
     ? resolveProductImage({
-        productId: order.product.productId,
-        name: order.product.name,
-        priceVnd: order.product.priceVnd,
-        slotNumber: 1,
-        stockQuantity: 1,
-        available: true,
-        description: null,
-        imageUrl: null,
-      })
+      productId: order.product.productId,
+      name: order.product.name,
+      priceVnd: order.product.priceVnd,
+      slotNumber: 1,
+      stockQuantity: 1,
+      available: true,
+      description: null,
+      imageUrl: null,
+    })
     : currentItem
-    ? resolveProductImage(currentItem.product)
-    : null;
+      ? resolveProductImage(currentItem.product)
+      : null;
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">
@@ -194,22 +194,20 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ machineId, isOpen,
                   <div className="space-y-4 text-center" data-testid="payment-success-view">
                     {/* Status Hero Card */}
                     <div
-                      className={`p-4 sm:p-5 rounded-3xl border transition-all ${
-                        order.status === 'COMPLETED'
-                          ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-950 shadow-sm'
-                          : order.status === 'DISPENSING'
+                      className={`p-4 sm:p-5 rounded-3xl border transition-all ${order.status === 'COMPLETED'
+                        ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-950 shadow-sm'
+                        : order.status === 'DISPENSING'
                           ? 'bg-blue-500/15 border-blue-500/35 text-blue-950 shadow-sm'
                           : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-950'
-                      }`}
+                        }`}
                     >
                       <div
-                        className={`w-14 h-14 sm:w-16 sm:h-16 ${
-                          order.status === 'COMPLETED'
-                            ? 'bg-emerald-600 text-white shadow-md'
-                            : order.status === 'DISPENSING'
+                        className={`w-14 h-14 sm:w-16 sm:h-16 ${order.status === 'COMPLETED'
+                          ? 'bg-emerald-600 text-white shadow-md'
+                          : order.status === 'DISPENSING'
                             ? 'bg-blue-600 text-white shadow-md'
                             : 'bg-emerald-600 text-white shadow-md'
-                        } rounded-2xl flex items-center justify-center mx-auto mb-3`}
+                          } rounded-2xl flex items-center justify-center mx-auto mb-3`}
                       >
                         {order.status === 'COMPLETED' ? (
                           <PackageCheck className="w-8 h-8 sm:w-9 sm:h-9" />
@@ -221,27 +219,26 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ machineId, isOpen,
                       </div>
 
                       <h3
-                        className={`text-base sm:text-lg font-black tracking-tight ${
-                          order.status === 'COMPLETED'
-                            ? 'text-emerald-900'
-                            : order.status === 'DISPENSING'
+                        className={`text-base sm:text-lg font-black tracking-tight ${order.status === 'COMPLETED'
+                          ? 'text-emerald-900'
+                          : order.status === 'DISPENSING'
                             ? 'text-blue-900'
                             : 'text-emerald-900'
-                        }`}
+                          }`}
                       >
                         {order.status === 'COMPLETED'
                           ? 'Đã xuất hàng thành công!'
                           : order.status === 'DISPENSING'
-                          ? 'Máy đang thực hiện nhả hàng...'
-                          : 'Thanh toán đã được xác minh thành công!'}
+                            ? 'Máy đang thực hiện nhả hàng...'
+                            : 'Thanh toán đã được xác minh thành công!'}
                       </h3>
 
                       <p className="text-xs text-brand-text mt-1.5 leading-relaxed max-w-sm mx-auto">
                         {order.status === 'COMPLETED'
                           ? 'Sản phẩm đã được đưa ra khay nhận hàng bên dưới. Quý khách vui lòng lấy hàng. Cảm ơn quý khách!'
                           : order.status === 'DISPENSING'
-                          ? 'Cơ cấu động cơ đang kích hoạt để đẩy sản phẩm ra khay. Vui lòng chờ trong giây lát...'
-                          : 'Hệ thống đã nhận được tiền từ ngân hàng. Máy bán hàng đang chuẩn bị nhả sản phẩm...'}
+                            ? 'Cơ cấu động cơ đang kích hoạt để đẩy sản phẩm ra khay. Vui lòng chờ trong giây lát...'
+                            : 'Hệ thống đã nhận được tiền từ ngân hàng. Máy bán hàng đang chuẩn bị nhả sản phẩm...'}
                       </p>
                     </div>
 
@@ -256,8 +253,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ machineId, isOpen,
                           {order.status === 'COMPLETED'
                             ? 'BƯỚC 4/4'
                             : order.status === 'DISPENSING'
-                            ? 'BƯỚC 3/4'
-                            : 'BƯỚC 1/4'}
+                              ? 'BƯỚC 3/4'
+                              : 'BƯỚC 1/4'}
                         </span>
                       </div>
 
@@ -281,11 +278,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ machineId, isOpen,
                         {/* Step 2: Command Dispatched via MQTT */}
                         <div className="flex items-start gap-3">
                           <div
-                            className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 shadow-xs ${
-                              order.status === 'DISPENSING' || order.status === 'COMPLETED'
-                                ? 'bg-emerald-500 text-white'
-                                : 'bg-blue-500 text-white animate-pulse'
-                            }`}
+                            className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 shadow-xs ${order.status === 'DISPENSING' || order.status === 'COMPLETED'
+                              ? 'bg-emerald-500 text-white'
+                              : 'bg-blue-500 text-white animate-pulse'
+                              }`}
                           >
                             {order.status === 'DISPENSING' || order.status === 'COMPLETED' ? (
                               <Check className="w-3.5 h-3.5 stroke-[3]" />
@@ -297,11 +293,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ machineId, isOpen,
                             <div className="flex items-center justify-between">
                               <span className="font-bold text-brand-primary">2. Phát lệnh đến máy</span>
                               <span
-                                className={`text-[10px] font-mono font-bold ${
-                                  order.status === 'DISPENSING' || order.status === 'COMPLETED'
-                                    ? 'text-emerald-700'
-                                    : 'text-blue-700'
-                                }`}
+                                className={`text-[10px] font-mono font-bold ${order.status === 'DISPENSING' || order.status === 'COMPLETED'
+                                  ? 'text-emerald-700'
+                                  : 'text-blue-700'
+                                  }`}
                               >
                                 {order.status === 'DISPENSING' || order.status === 'COMPLETED'
                                   ? 'ĐÃ GỬI'
@@ -317,13 +312,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ machineId, isOpen,
                         {/* Step 3: Motor Executing */}
                         <div className="flex items-start gap-3">
                           <div
-                            className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 shadow-xs ${
-                              order.status === 'COMPLETED'
-                                ? 'bg-emerald-500 text-white'
-                                : order.status === 'DISPENSING'
+                            className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 shadow-xs ${order.status === 'COMPLETED'
+                              ? 'bg-emerald-500 text-white'
+                              : order.status === 'DISPENSING'
                                 ? 'bg-blue-500 text-white animate-spin'
                                 : 'bg-gray-200 text-gray-400'
-                            }`}
+                              }`}
                           >
                             {order.status === 'COMPLETED' ? (
                               <Check className="w-3.5 h-3.5 stroke-[3]" />
@@ -337,19 +331,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ machineId, isOpen,
                             <div className="flex items-center justify-between">
                               <span className="font-bold text-brand-primary">3. Động cơ quay lò xo</span>
                               <span
-                                className={`text-[10px] font-mono font-bold ${
-                                  order.status === 'COMPLETED'
-                                    ? 'text-emerald-700'
-                                    : order.status === 'DISPENSING'
+                                className={`text-[10px] font-mono font-bold ${order.status === 'COMPLETED'
+                                  ? 'text-emerald-700'
+                                  : order.status === 'DISPENSING'
                                     ? 'text-blue-700'
                                     : 'text-gray-400'
-                                }`}
+                                  }`}
                               >
                                 {order.status === 'COMPLETED'
                                   ? 'XONG'
                                   : order.status === 'DISPENSING'
-                                  ? 'ĐANG QUAY...'
-                                  : 'CHỜ'}
+                                    ? 'ĐANG QUAY...'
+                                    : 'CHỜ'}
                               </span>
                             </div>
                             <p className="text-[11px] text-brand-text-muted mt-0.5">
@@ -361,11 +354,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ machineId, isOpen,
                         {/* Step 4: Product Dispensed */}
                         <div className="flex items-start gap-3">
                           <div
-                            className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 shadow-xs ${
-                              order.status === 'COMPLETED'
-                                ? 'bg-emerald-500 text-white'
-                                : 'bg-gray-200 text-gray-400'
-                            }`}
+                            className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 shadow-xs ${order.status === 'COMPLETED'
+                              ? 'bg-emerald-500 text-white'
+                              : 'bg-gray-200 text-gray-400'
+                              }`}
                           >
                             {order.status === 'COMPLETED' ? (
                               <Check className="w-3.5 h-3.5 stroke-[3]" />
@@ -377,9 +369,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ machineId, isOpen,
                             <div className="flex items-center justify-between">
                               <span className="font-bold text-brand-primary">4. Rơi vào máng nhận</span>
                               <span
-                                className={`text-[10px] font-mono font-bold ${
-                                  order.status === 'COMPLETED' ? 'text-emerald-700' : 'text-gray-400'
-                                }`}
+                                className={`text-[10px] font-mono font-bold ${order.status === 'COMPLETED' ? 'text-emerald-700' : 'text-gray-400'
+                                  }`}
                               >
                                 {order.status === 'COMPLETED' ? 'XONG' : 'CHỜ'}
                               </span>
@@ -409,19 +400,18 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ machineId, isOpen,
                       <div className="flex justify-between items-center">
                         <span className="text-brand-text-muted">Trạng thái:</span>
                         <span
-                          className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] ${
-                            order.status === 'COMPLETED'
-                              ? 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30'
-                              : order.status === 'DISPENSING'
+                          className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] ${order.status === 'COMPLETED'
+                            ? 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30'
+                            : order.status === 'DISPENSING'
                               ? 'bg-blue-500/15 text-blue-800 border border-blue-500/30'
                               : 'bg-emerald-500/15 text-emerald-800 border border-emerald-500/30'
-                          }`}
+                            }`}
                         >
                           {order.status === 'COMPLETED'
                             ? 'HOÀN TẤT (COMPLETED)'
                             : order.status === 'DISPENSING'
-                            ? 'ĐANG NHẢ HÀNG'
-                            : 'ĐÃ THANH TOÁN (PAID)'}
+                              ? 'ĐANG NHẢ HÀNG'
+                              : 'ĐÃ THANH TOÁN (PAID)'}
                         </span>
                       </div>
                     </div>
@@ -701,11 +691,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ machineId, isOpen,
                           key={item.product.productId}
                           type="button"
                           onClick={() => setSelectedProductIndex(idx)}
-                          className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between text-xs transition-all cursor-pointer ${
-                            selectedProductIndex === idx
-                              ? 'border-brand-primary bg-emerald-500/15 font-semibold shadow-xs'
-                              : 'glass-surface text-brand-text-muted hover:border-emerald-500/30'
-                          }`}
+                          className={`w-full p-3.5 rounded-2xl border text-left flex items-center justify-between text-xs transition-all cursor-pointer ${selectedProductIndex === idx
+                            ? 'border-brand-primary bg-emerald-500/15 font-semibold shadow-xs'
+                            : 'glass-surface text-brand-text-muted hover:border-emerald-500/30'
+                            }`}
                         >
                           <div className="flex items-center gap-2">
                             <span className="px-2 py-0.5 rounded-lg bg-brand-primary/10 text-brand-primary text-[10px] font-bold">
@@ -773,11 +762,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ machineId, isOpen,
                 {errorNotice && (
                   <div
                     id="checkout-error-notice"
-                    className={`p-4 rounded-2xl text-xs space-y-1.5 border ${
-                      errorNotice.isPhase4Dependency
-                        ? 'bg-amber-500/15 border-amber-400/30 text-amber-900 backdrop-blur-xs'
-                        : 'bg-rose-500/15 border-rose-400/30 text-rose-900 backdrop-blur-xs'
-                    }`}
+                    className={`p-4 rounded-2xl text-xs space-y-1.5 border ${errorNotice.isPhase4Dependency
+                      ? 'bg-amber-500/15 border-amber-400/30 text-amber-900 backdrop-blur-xs'
+                      : 'bg-rose-500/15 border-rose-400/30 text-rose-900 backdrop-blur-xs'
+                      }`}
                   >
                     <div className="flex items-center gap-2 font-bold">
                       {errorNotice.isPhase4Dependency ? (

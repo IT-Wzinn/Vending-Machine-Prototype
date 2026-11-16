@@ -33,7 +33,7 @@ export const ErrorMessage: React.FC<ErrorMessageProps> = ({
       </div>
 
       <h2 className="text-lg sm:text-xl font-bold text-brand-text mb-2">{title}</h2>
-      
+
       <p className="text-sm text-brand-text-muted leading-relaxed mb-4">{message}</p>
 
       {code && (

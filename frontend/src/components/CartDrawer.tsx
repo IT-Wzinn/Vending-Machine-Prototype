@@ -107,11 +107,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onProceedToCheckout, mac
                         type="button"
                         disabled={isMaxReached}
                         onClick={() => updateQuantity(item.product.productId, item.quantity + 1)}
-                        className={`w-8 h-8 rounded-xl border flex items-center justify-center transition-all min-h-[32px] ${
-                          isMaxReached
-                            ? 'bg-gray-100/60 text-gray-400 border-gray-200/50 cursor-not-allowed'
-                            : 'bg-white/80 border-brand-border hover:bg-white active:scale-95 text-brand-text shadow-2xs'
-                        }`}
+                        className={`w-8 h-8 rounded-xl border flex items-center justify-center transition-all min-h-[32px] ${isMaxReached
+                          ? 'bg-gray-100/60 text-gray-400 border-gray-200/50 cursor-not-allowed'
+                          : 'bg-white/80 border-brand-border hover:bg-white active:scale-95 text-brand-text shadow-2xs'
+                          }`}
                         aria-label="Tăng số lượng"
                       >
                         <Plus className="w-3.5 h-3.5" />
@@ -160,11 +159,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({ onProceedToCheckout, mac
                   type="button"
                   disabled={!machineActive || items.length === 0}
                   onClick={onProceedToCheckout}
-                  className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-bold text-sm shadow-md transition-all duration-150 min-h-[44px] ${
-                    machineActive && items.length > 0
-                      ? 'bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white shadow-md hover:shadow-floating border border-emerald-400/25'
-                      : 'bg-gray-200/60 text-gray-400 cursor-not-allowed border border-gray-300/40'
-                  }`}
+                  className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-2xl font-bold text-sm shadow-md transition-all duration-150 min-h-[44px] ${machineActive && items.length > 0
+                    ? 'bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white shadow-md hover:shadow-floating border border-emerald-400/25'
+                    : 'bg-gray-200/60 text-gray-400 cursor-not-allowed border border-gray-300/40'
+                    }`}
                 >
                   <span>Đặt hàng & Thanh toán</span>
                   <ArrowRight className="w-4 h-4 text-brand-accent" />

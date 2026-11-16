@@ -21,9 +21,21 @@ export default {
           'text-subtle': '#8A9490',
           border: '#E2E6E3',
         },
+        moss: {
+          ink: '#10291a',
+          ink2: '#2c4434',
+          mist: '#e7ebe8',
+          paper: '#f6f7f4',
+          lime: '#c6f35c',
+          lime2: '#a9dd3a',
+          stage: '#dfe3e0',
+        },
       },
       fontFamily: {
+        noto: ['"Noto Sans"', '"Noto Sans Vietnamese"', 'sans-serif'],
         sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'Menlo', 'monospace'],
+        tight: ['Inter Tight', 'Plus Jakarta Sans', 'sans-serif'],
       },
       boxShadow: {
         'card': '0 4px 20px -2px rgba(18, 61, 50, 0.06), 0 2px 6px -1px rgba(18, 61, 50, 0.04)',

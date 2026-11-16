@@ -45,7 +45,7 @@ export const MobileActionDock: React.FC<MobileActionDockProps> = ({
           <span className="text-[10px] font-bold uppercase tracking-wider text-brand-text-muted">
             {totalItems} món đã chọn
           </span>
-          <span className="text-sm font-black text-brand-primary tracking-tight font-sans">
+          <span className="text-sm font-black text-brand-primary tracking-tight">
             {formatVnd(totalAmountVnd)}
           </span>
         </div>
@@ -58,11 +58,10 @@ export const MobileActionDock: React.FC<MobileActionDockProps> = ({
         disabled={!machineActive}
         onClick={onProceedToCheckout}
         aria-label="Thanh toán ngay"
-        className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-extrabold text-xs tracking-wide shadow-md transition-all active:scale-95 min-h-[44px] cursor-pointer ${
-          machineActive
-            ? 'bg-brand-primary hover:bg-brand-primary-hover text-white shadow-floating border border-emerald-400/25'
-            : 'bg-gray-300 text-gray-500 cursor-not-allowed border border-gray-400/30'
-        }`}
+        className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-extrabold text-xs tracking-wide shadow-md transition-all active:scale-95 min-h-[44px] cursor-pointer ${machineActive
+          ? 'bg-brand-primary hover:bg-brand-primary-hover text-white shadow-floating border border-emerald-400/25'
+          : 'bg-gray-300 text-gray-500 cursor-not-allowed border border-gray-400/30'
+          }`}
       >
         <span>Thanh toán</span>
         <ArrowRight className="w-3.5 h-3.5 text-brand-accent stroke-[2.5]" />

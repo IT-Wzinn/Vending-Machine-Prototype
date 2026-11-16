@@ -47,11 +47,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, machineActive
     <article
       id={`product-card-${product.slotNumber}`}
       aria-label={`${product.name} - Khoang 0${product.slotNumber}`}
-      className={`group relative rounded-2xl transition-all duration-200 overflow-hidden border hover:shadow-lg ${
-        isBuyable
+      className={`group relative rounded-2xl transition-all duration-200 overflow-hidden border hover:shadow-lg ${isBuyable
           ? 'bg-white border-gray-200/80 shadow-sm'
           : 'bg-gray-50 border-gray-200/60 opacity-75 grayscale-[15%]'
-      }`}
+        }`}
     >
       {/* Horizontal layout: Image left + Info right — Enlarged scale */}
       <div className="flex p-5 sm:p-6 gap-4 sm:gap-5 items-center">
@@ -125,11 +124,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, machineActive
               disabled={!isBuyable}
               onClick={handleAddToCart}
               aria-label={isBuyable ? `Chọn mua ${product.name}` : `Hết hàng ${product.name}`}
-              className={`flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm min-h-[44px] whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer ${
-                isBuyable
-                  ? 'bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white shadow-sm border border-emerald-400/25'
-                  : 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
-              }`}
+              className={`flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm min-h-[44px] whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer ${isBuyable
+                ? 'bg-brand-primary hover:bg-brand-primary-hover active:scale-95 text-white shadow-sm border border-emerald-400/25'
+                : 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
+                }`}
             >
               {feedback ? (
                 feedback.type === 'success' ? (
@@ -159,11 +157,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, machineActive
       {/* Toast Feedback */}
       {feedback && (
         <div
-          className={`mx-4 mb-3 text-xs font-bold px-3 py-1.5 rounded-lg text-center animate-fade-in ${
-            feedback.type === 'success'
-              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-              : 'bg-rose-50 text-rose-800 border border-rose-200'
-          }`}
+          className={`mx-4 mb-3 text-xs font-bold px-3 py-1.5 rounded-lg text-center animate-fade-in ${feedback.type === 'success'
+            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+            : 'bg-rose-50 text-rose-800 border border-rose-200'
+            }`}
         >
           {feedback.message}
         </div>

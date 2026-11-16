@@ -43,7 +43,7 @@ export const OrdersSection: React.FC<OrdersSectionProps> = ({
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/70 text-brand-accent text-xs font-mono font-bold border border-emerald-400/20">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>Mã máy: {machine.machineId}</span>
-            <span className="text-white/60 font-sans font-normal hidden sm:inline">• {machine.name}</span>
+            <span className="text-white/60 font-normal hidden sm:inline">• {machine.name}</span>
           </div>
         )}
       </div>

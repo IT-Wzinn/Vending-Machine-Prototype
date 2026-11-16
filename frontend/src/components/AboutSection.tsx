@@ -35,7 +35,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ machine, onBackToHom
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/70 text-brand-accent text-xs font-mono font-bold border border-emerald-400/20">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>Mã máy: {machine.machineId}</span>
-            <span className="text-white/60 font-sans font-normal hidden sm:inline">• {machine.name}</span>
+            <span className="text-white/60 font-normal hidden sm:inline">• {machine.name}</span>
           </div>
         )}
       </div>
@@ -59,7 +59,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ machine, onBackToHom
 
         <p className="text-sm sm:text-base text-brand-text leading-relaxed mt-2">
           <strong>FreshVend</strong> là hệ thống máy bán hàng tự động thông minh thế hệ mới kết hợp giữa giải pháp vi điều khiển
-          nhúng <strong>IoT</strong>, thanh toán ngân hàng tức thì qua <strong>VietQR</strong> và triết lý thiết kế 
+          nhúng <strong>IoT</strong>, thanh toán ngân hàng tức thì qua <strong>VietQR</strong> và triết lý thiết kế
           <strong> Sylva Living World</strong> mang sinh thái thiên nhiên trong lành vào nhịp sống hiện đại.
         </p>
 

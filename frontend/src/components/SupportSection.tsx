@@ -81,7 +81,7 @@ export const SupportSection: React.FC<SupportSectionProps> = ({ machine, onBackT
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/70 text-brand-accent text-xs font-mono font-bold border border-emerald-400/20">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span>Mã máy: {machine.machineId}</span>
-            <span className="text-white/60 font-sans font-normal hidden sm:inline">• {machine.name}</span>
+            <span className="text-white/60 font-normal hidden sm:inline">• {machine.name}</span>
           </div>
         )}
       </div>
@@ -219,9 +219,8 @@ export const SupportSection: React.FC<SupportSectionProps> = ({ machine, onBackT
                     <span className="text-xs sm:text-sm font-bold text-brand-primary">{faq.question}</span>
                   </div>
                   <ChevronDown
-                    className={`w-4 h-4 text-emerald-800 transition-transform duration-200 shrink-0 ${
-                      isOpen ? 'rotate-180 text-brand-primary' : ''
-                    }`}
+                    className={`w-4 h-4 text-emerald-800 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180 text-brand-primary' : ''
+                      }`}
                   />
                 </button>
                 {isOpen && (
