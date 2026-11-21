@@ -325,10 +325,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               style={{ fontFamily: "'Noto Sans', 'Noto Sans Vietnamese', sans-serif" }}
             >
               <span className="text-white drop-shadow-[0_0_14px_rgba(255,255,255,0.7)] drop-shadow-[0_0_28px_rgba(74,222,128,0.35)]">
-                Chạm Để{' '}
+                Vending Machine{' '}
               </span>
               <span className="text-[#4ade80] drop-shadow-[0_0_14px_rgba(74,222,128,0.85)] drop-shadow-[0_0_32px_rgba(34,197,94,0.55)]">
-                Mua Sắm Xanh
+                Prototype
               </span>
             </h1>
           </div>

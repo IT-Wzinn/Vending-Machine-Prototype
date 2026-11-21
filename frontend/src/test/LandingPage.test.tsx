@@ -48,8 +48,8 @@ describe('FreshVend Landing Page — Simplified Moss Island Design & Routing', (
     expect(screen.getAllByText('FreshVend')[0]).toBeInTheDocument();
 
     // Verify Headline
-    expect(screen.getByText(/Chạm Để/)).toBeInTheDocument();
-    expect(screen.getByText(/Mua Sắm Xanh/)).toBeInTheDocument();
+    expect(screen.getByText(/^Vending Machine/)).toBeInTheDocument();
+    expect(screen.getByText('Prototype')).toBeInTheDocument();
 
     // Verify Machine ID badge
     await waitFor(() => {
@@ -180,7 +180,7 @@ describe('FreshVend Landing Page — Simplified Moss Island Design & Routing', (
 
       render(<App />);
 
-      expect(screen.getByText(/Chạm Để/)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 1, name: /Vending Machine\s*Prototype/i })).toBeInTheDocument();
       expect(screen.queryByText('Danh mục sản phẩm')).not.toBeInTheDocument();
     });
 
@@ -189,7 +189,7 @@ describe('FreshVend Landing Page — Simplified Moss Island Design & Routing', (
 
       render(<App />);
 
-      expect(screen.getByText(/Chạm Để/)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 1, name: /Vending Machine\s*Prototype/i })).toBeInTheDocument();
       expect(screen.queryByText('Danh mục sản phẩm')).not.toBeInTheDocument();
     });
 
@@ -201,7 +201,7 @@ describe('FreshVend Landing Page — Simplified Moss Island Design & Routing', (
       await waitFor(() => {
         expect(screen.getByText('Danh mục sản phẩm')).toBeInTheDocument();
       });
-      expect(screen.queryByText(/Chạm Để/)).not.toBeInTheDocument();
+      expect(screen.queryByRole('heading', { level: 1, name: /Vending Machine\s*Prototype/i })).not.toBeInTheDocument();
     });
 
     it('renders CustomerOrderPage when query param ?view=order is present', async () => {
@@ -219,7 +219,7 @@ describe('FreshVend Landing Page — Simplified Moss Island Design & Routing', (
 
       render(<App />);
 
-      expect(screen.getByText(/Chạm Để/)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 1, name: /Vending Machine\s*Prototype/i })).toBeInTheDocument();
 
       // Click primary CTA
       const startButton = screen.getByRole('button', { name: /BẮT ĐẦU MUA HÀNG NGAY/i });
