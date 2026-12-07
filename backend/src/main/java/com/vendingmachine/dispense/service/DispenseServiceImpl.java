@@ -188,6 +188,12 @@ public class DispenseServiceImpl implements DispenseService {
         command.setPublishedAt(now);
         dispenseCommandRepository.save(command);
 
+        int currentStock = product.getStockQuantity() != null ? product.getStockQuantity() : 0;
+        int dispenseRound = (currentStock % 2 == 0) ? 1 : 2;
+
+        log.info("Dispatching command {} for machine {}, slot {}, stockQuantity={}, dispenseRound={}",
+                commandId, machineCode, slotNumber, currentStock, dispenseRound);
+
         DispenseCommandMessage message = new DispenseCommandMessage(
                 commandId,
                 machineCode,
@@ -195,7 +201,11 @@ public class DispenseServiceImpl implements DispenseService {
                 slotNumber,
                 now,
                 now.plusSeconds(commandTimeoutSeconds),
-                Map.of("motorRunMs", motorRunMs)
+                Map.of(
+                        "motorRunMs", motorRunMs,
+                        "stockQuantity", currentStock,
+                        "dispenseRound", dispenseRound
+                )
         );
 
         // Send via adapter

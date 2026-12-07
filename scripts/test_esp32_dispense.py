@@ -71,6 +71,21 @@ def main():
         print("So khay phai la 1, 2 hoac 3!")
         return
 
+    dispense_round = None
+    if len(sys.argv) > 2:
+        dispense_round = int(sys.argv[2])
+    else:
+        try:
+            r_val = input("Chon pha day (1 = Chan/Lan 1, 2 = Le/Lan 2, Enter = theo NVS ESP32): ").strip()
+            if r_val:
+                dispense_round = int(r_val)
+        except Exception:
+            dispense_round = None
+
+    if dispense_round is not None and dispense_round not in [1, 2]:
+        print("Pha day phai la 1 hoac 2!")
+        return
+
     client = mqtt.Client(
         callback_api_version=mqtt.CallbackAPIVersion.VERSION2,
         client_id=f"test-script-{uuid.uuid4().hex[:8]}",
@@ -93,6 +108,12 @@ def main():
     order_id = str(uuid.uuid4())
     now_iso = datetime.now(timezone.utc).isoformat()
 
+    params = {
+        "motorRunMs": 3000
+    }
+    if dispense_round is not None:
+        params["dispenseRound"] = dispense_round
+
     command_payload = {
         "commandId": cmd_id,
         "machineId": MACHINE_ID,
@@ -101,13 +122,12 @@ def main():
         "action": "DISPENSE",
         "createdAt": now_iso,
         "expiresAt": now_iso,
-        "parameters": {
-            "motorRunMs": 3000
-        }
+        "parameters": params
     }
 
     payload_str = json.dumps(command_payload)
-    print(f"\n[SEND -> COMMAND] Ban lenh nha hang cho Khay {slot} (3000ms)...")
+    round_label = f"Lan {dispense_round}" if dispense_round else "theo NVS"
+    print(f"\n[SEND -> COMMAND] Ban lenh nha hang cho Khay {slot} ({round_label})...")
     client.publish(TOPIC_COMMANDS, payload_str, qos=1)
 
     print("[WAIT] Dang cho phan hoi tu ESP32...")

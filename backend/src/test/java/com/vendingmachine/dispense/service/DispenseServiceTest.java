@@ -6,6 +6,7 @@ import com.vendingmachine.device.entity.DeviceEvent;
 import com.vendingmachine.device.repository.DeviceEventRepository;
 import com.vendingmachine.dispense.adapter.DeviceAdapter;
 import com.vendingmachine.dispense.dto.DeviceEventMessage;
+import com.vendingmachine.dispense.dto.DispenseCommandMessage;
 import com.vendingmachine.dispense.dto.DispenseTriggerResponseDto;
 import com.vendingmachine.dispense.entity.DispenseCommand;
 import com.vendingmachine.dispense.repository.DispenseCommandRepository;
@@ -21,6 +22,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Spy;
@@ -365,5 +367,35 @@ class DispenseServiceTest {
         verify(dispenseCommandRepository, never()).save(any());
         // Vẫn gửi lại EVENT_ACK cho thiết bị
         verify(deviceAdapter).sendEventAck(any());
+    }
+
+    @Test
+    @DisplayName("Tồn kho chẵn -> gửi dispenseRound = 1; Tồn kho lẻ -> gửi dispenseRound = 2")
+    void triggerDispensing_setsDispenseRoundFromStockParity() {
+        when(orderRepository.findByIdForUpdate(orderId)).thenReturn(Optional.of(sampleOrder));
+        when(dispenseCommandRepository.findByOrderIdOrderByCreatedAtDesc(orderId)).thenReturn(Collections.emptyList());
+        when(deviceAdapter.isDeviceOnline("VM001")).thenReturn(true);
+        when(dispenseCommandRepository.save(any(DispenseCommand.class))).thenAnswer(i -> i.getArgument(0));
+
+        // 1. Even stock (2) -> Round 1
+        sampleProduct.setStockQuantity(2);
+        dispenseService.triggerDispensing(orderId);
+
+        ArgumentCaptor<DispenseCommandMessage> captor = ArgumentCaptor.forClass(DispenseCommandMessage.class);
+        verify(deviceAdapter).sendDispenseCommand(captor.capture());
+        assertThat(captor.getValue().getParameters()).containsEntry("stockQuantity", 2);
+        assertThat(captor.getValue().getParameters()).containsEntry("dispenseRound", 1);
+
+        // 2. Odd stock (1) -> Round 2
+        reset(deviceAdapter);
+        sampleOrder.setStatus(OrderStatus.PAID);
+        sampleProduct.setStockQuantity(1);
+        when(deviceAdapter.isDeviceOnline("VM001")).thenReturn(true);
+
+        dispenseService.triggerDispensing(orderId);
+
+        verify(deviceAdapter).sendDispenseCommand(captor.capture());
+        assertThat(captor.getValue().getParameters()).containsEntry("stockQuantity", 1);
+        assertThat(captor.getValue().getParameters()).containsEntry("dispenseRound", 2);
     }
 }
