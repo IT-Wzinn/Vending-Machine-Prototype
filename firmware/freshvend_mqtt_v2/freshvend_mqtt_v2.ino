@@ -42,9 +42,9 @@ struct SlotTimingConfig {
 
 const SlotTimingConfig SLOT_CONFIGS[3] = {
   // { pauseMs, lan1_Tien, lan1_Lui, lan2_Tien, lan2_Lui }
-  { 500, 1300, 1300, 2500, 2000 }, // Khay 1 (Slot 1 - GPIO 4)
-  { 500, 2700, 2700, 4600, 4600 }, // Khay 2 (Slot 2 - GPIO 5)
-  { 500, 1500, 1400, 2900, 2600 }  // Khay 3 (Slot 3 - GPIO 6)
+  { 250, 1600, 1500, 2700, 2300 }, // Khay 1 (Slot 1 - GPIO 4)
+  { 250, 2000, 2000, 2000, 2000 }, // Khay 2 (Slot 2 - GPIO 5)
+  { 250, 2000, 1300, 3300, 2800 }  // Khay 3 (Slot 3 - GPIO 6)
 };
 
 // 4. Cau hinh MQTT Broker (EMQX Cloud - TLS Port 8883)

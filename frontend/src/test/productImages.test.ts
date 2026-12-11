@@ -110,5 +110,44 @@ describe('productImages - Image Mapping & Fallback Utility', () => {
 
     expect(resolveProductImage(unknownProduct)).toBeNull();
   });
+
+  it('maps Coca-Cola, Sting, and Pepsi names to the updated beverage assets', () => {
+    const cocaProduct: Product = {
+      productId: '550e8400-e29b-41d4-a716-446655440001',
+      name: 'Coca-Cola Nguyên Bản 320ml',
+      description: 'Nước ngọt có gas hương vị nguyên bản',
+      imageUrl: null,
+      priceVnd: 10000,
+      slotNumber: 1,
+      stockQuantity: 26,
+      available: true,
+    };
+
+    const stingProduct: Product = {
+      productId: '550e8400-e29b-41d4-a716-446655440002',
+      name: 'Sting Dâu Tây Đỏ 320ml',
+      description: 'Nước tăng lực hương dâu sảng khoái',
+      imageUrl: null,
+      priceVnd: 10000,
+      slotNumber: 2,
+      stockQuantity: 26,
+      available: true,
+    };
+
+    const pepsiProduct: Product = {
+      productId: '550e8400-e29b-41d4-a716-446655440003',
+      name: 'Pepsi Nguyên Bản 320ml',
+      description: 'Nước ngọt có gas mát lạnh sảng khoái',
+      imageUrl: null,
+      priceVnd: 10000,
+      slotNumber: 3,
+      stockQuantity: 26,
+      available: true,
+    };
+
+    expect(resolveProductImage(cocaProduct)).toBe('/images/products/cocacola.png');
+    expect(resolveProductImage(stingProduct)).toBe('/images/products/sting.png');
+    expect(resolveProductImage(pepsiProduct)).toBe('/images/products/pepsi.png');
+  });
 });
 

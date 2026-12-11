@@ -123,34 +123,31 @@ export const CustomerOrderPage: React.FC<CustomerOrderPageProps> = ({
     if (selectedCategory === 'all') return true;
     const name = p.name.toLowerCase();
     const desc = (p.description || '').toLowerCase();
-    if (selectedCategory === 'drink') {
-      return (
-        name.includes('nước') ||
-        name.includes('aqua') ||
-        name.includes('trà') ||
-        name.includes('cà phê') ||
-        desc.includes('khoáng') ||
-        desc.includes('uống') ||
-        p.slotNumber === 1
-      );
-    }
-    if (selectedCategory === 'snack') {
-      return (
-        name.includes('snack') ||
-        name.includes("lay's") ||
-        name.includes('bánh') ||
-        desc.includes('khoai tây') ||
-        p.slotNumber === 2
-      );
-    }
-    if (selectedCategory === 'light') {
-      return (
-        name.includes('kẹo') ||
-        name.includes('gum') ||
-        name.includes('doublemint') ||
-        p.slotNumber === 3
-      );
-    }
+    const isDrink =
+      name.includes('nước') ||
+      name.includes('aqua') ||
+      name.includes('coca') ||
+      name.includes('pepsi') ||
+      name.includes('sting') ||
+      name.includes('trà') ||
+      name.includes('cà phê') ||
+      desc.includes('nước') ||
+      desc.includes('khoáng') ||
+      desc.includes('uống') ||
+      desc.includes('tăng lực') ||
+      desc.includes('có gas');
+    const isSnack =
+      !isDrink &&
+      (name.includes('snack') || name.includes("lay's") || name.includes('bánh') || desc.includes('khoai tây'));
+    const isLight =
+      !isDrink &&
+      !isSnack &&
+      (name.includes('kẹo') || name.includes('gum') || name.includes('doublemint'));
+
+    if (selectedCategory === 'drink') return isDrink;
+    if (selectedCategory === 'snack') return isSnack;
+    if (selectedCategory === 'light') return isLight;
+    if (selectedCategory === 'other') return !isDrink && !isSnack && !isLight;
     return true;
   });
 

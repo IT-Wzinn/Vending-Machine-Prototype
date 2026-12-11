@@ -29,13 +29,17 @@ export function resolveProductImage(product: Product): string | null {
     return product.imageUrl;
   }
 
-  // 2. Stable identifier mapping (UUID)
-  if (product.productId && STABLE_PRODUCT_IMAGE_MAP[product.productId]) {
-    return STABLE_PRODUCT_IMAGE_MAP[product.productId];
-  }
-
-  // 3. Normalized keyword fallback for robust offline/test environments
+  // 2. Normalized keyword matching for current beverage lineup & legacy tests
   const normalized = (product.name || '').toLowerCase().trim();
+  if (normalized.includes('coca')) {
+    return '/images/products/cocacola.png';
+  }
+  if (normalized.includes('sting')) {
+    return '/images/products/sting.png';
+  }
+  if (normalized.includes('pepsi')) {
+    return '/images/products/pepsi.png';
+  }
   if (normalized.includes('aqua') || normalized.includes('nước suối') || normalized.includes('aquafina')) {
     return '/images/products/aquafina.png';
   }
@@ -44,6 +48,11 @@ export function resolveProductImage(product: Product): string | null {
   }
   if (normalized.includes('kẹo') || normalized.includes('doublemint') || normalized.includes('gum')) {
     return '/images/products/keo.png';
+  }
+
+  // 3. Stable identifier fallback (UUID)
+  if (product.productId && STABLE_PRODUCT_IMAGE_MAP[product.productId]) {
+    return STABLE_PRODUCT_IMAGE_MAP[product.productId];
   }
 
   return product.imageUrl || null;
