@@ -26,7 +26,7 @@
 <br/>
 
 <img src="docs/images/cad-3d-showcase.gif" alt="FreshVend 3D CAD Turntable and Push-Rod Cutaway Animation" width="88%" />
-<p><sub><i>Interactive 3D CAD showcase from <code>1.SLDPRT</code>: 360° exterior view and cutaway animation of the 3-slot push-rod dispense cycle.</i></sub></p>
+<p><sub><i>Interactive 3D CAD showcase from <a href="docs/cad/1.SLDPRT"><code>docs/cad/1.SLDPRT</code></a>: 360° exterior view and cutaway animation of the 3-slot push-rod dispense cycle.</i></sub></p>
 
 </div>
 
@@ -40,7 +40,7 @@
 - **Automated VietQR Payment Verification:** Generates dynamic NAPAS 247 VietQR transfer instructions with unique `transfer_reference` codes. The backend validates incoming **SePay** bank webhooks (`provider_transaction_id` deduplication) before releasing stock—with a configurable `PAYMENT_DEMO_MODE=true` mode for safe end-to-end testing.
 - **Concurrency-Safe Stock Reservation:** Uses `reserved_quantity` tracking and scheduled expiration cleanup (default `15 minutes`) to prevent overselling under concurrent checkouts.
 - **Two-Phase MQTTS Dispensing (`QoS 1` over TLS 1.3):** Commands are dispatched via **EMQX Cloud** (`port 8883`) to the **ESP32-C3** edge controller, following a strict `COMMAND_ACCEPTED` → `DISPENSE_RESULT` → `EventAckMessage` handshake.
-- **Admin Reconciliation Portal:** Secured with HMAC-SHA256 `HttpOnly` JWT cookies (`app_admin_token`) and mandatory `X-Requested-With: XMLHttpRequest` CSRF headers. Operators can inspect order timelines, hardware `device_events`, and resolve incidents via audited `REFUND`, `DISPENSE_RETRY`, or `MARK_COMPLETED` actions.
+- **Admin Reconciliation Portal:** Secured with HMAC-SHA256 `HttpOnly` JWT cookies (`admin_access_token`) and mandatory `X-Requested-With: XMLHttpRequest` CSRF headers. Operators can inspect order timelines, hardware `device_events`, and resolve incidents via audited `REFUND_CONFIRMED`, `REFUND_PENDING`, `MANUAL_DISPENSE_APPROVED`, or `INVESTIGATION_NOTE` actions.
 
 ---
 
@@ -59,6 +59,9 @@ Configured via Flyway migration [`V5__update_beverage_products.sql`](backend/src
 ## 🔄 System Architecture & Dispense Flow
 
 <div align="center">
+  <img src="docs/images/freshvend-architecture-flow.gif" alt="FreshVend Full-HD Interactive End-to-End Architecture Walkthrough" width="96%" />
+  <p><sub><i>Full-HD 6-step end-to-end architecture walkthrough: QR Scan → Reservation Lock &amp; VietQR → SePay Webhook → EMQX MQTTS → ESP32-C3 3-Phase Push Cycle → Stock Deduction &amp; Event ACK.</i></sub></p>
+  <br/>
   <img src="docs/images/system-flow.gif" alt="FreshVend End-to-End Architecture and Two-Phase MQTT Dispense Flow" width="94%" />
   <p><sub><i>Live end-to-end transaction pipeline: QR Order → VietQR / SePay Webhook → Spring Boot → EMQX MQTTS → ESP32-C3 Servo Cycle.</i></sub></p>
 </div>
@@ -113,13 +116,13 @@ Configured via Flyway migration [`V5__update_beverage_products.sql`](backend/src
 
 ## 🛠️ Mechanical CAD & Hardware
 
-### 1. 3D Mechanical Blueprint (`1.SLDPRT`)
+### 1. 3D Mechanical Blueprint ([`docs/cad/1.SLDPRT`](docs/cad/1.SLDPRT))
 
-The enclosure is modeled as a compact **1-tier, 3-slot vending unit** (`584 × 274 × 239 mm` overall including rear push rods and front chute; `303 × 268 × 239 mm` main cabinet) with three parallel beverage channels and an angled front pickup chute:
+The enclosure is modeled in SolidWorks ([`docs/cad/1.SLDPRT`](docs/cad/1.SLDPRT)) as a compact **1-tier, 3-slot vending unit** (`584 × 274 × 239 mm` overall including rear push rods and front chute; `303 × 268 × 239 mm` main cabinet) with three parallel beverage channels and an angled front pickup chute:
 
 <div align="center">
   <img src="docs/images/ban-ve-thiet-ke.png" alt="FreshVend 3D Mechanical Multi-View Blueprint" width="94%" />
-  <p><sub><i>Multi-view CAD engineering sheet rendered directly from the SolidWorks model: Front, Side, Isometric, Top Cutaway, and Top views.</i></sub></p>
+  <p><sub><i>Multi-view CAD engineering sheet rendered directly from <a href="docs/cad/1.SLDPRT"><code>docs/cad/1.SLDPRT</code></a>: Front, Side, Isometric, Top Cutaway, and Top views.</i></sub></p>
 </div>
 
 ### 2. Edge Controller & Firmware (`ESP32-C3` v2.1.0)
@@ -151,8 +154,8 @@ The active production firmware ([`firmware/freshvend_mqtt_v2/freshvend_mqtt_v2.i
 - **Hardware Simulation Mode:** Built-in `SimulatedDeviceAdapter` for deterministic CI/local testing plus an independent Python MQTT TLS simulator (`device-simulator/simulator.py`).
 
 ### 🛡️ Admin Reconciliation Portal
-- **Protected Routes (`/admin`, `/admin/reconciliation`):** JWT authentication stored in `HttpOnly` cookies (`SameSite=Lax`) with mandatory `X-Requested-With: XMLHttpRequest` CSRF enforcement on state-changing requests.
-- **Full Auditability:** Filter orders by `NEEDS_RECONCILIATION`, `PAID`, `DISPENSING`, `DISPENSE_FAILED`, or `EXPIRED`; inspect payment/device event timelines; execute `REFUND`, `DISPENSE_RETRY`, or `MARK_COMPLETED` with required audit reasons.
+- **Protected Routes (`/admin`, `/admin/reconciliation`):** JWT authentication stored in `HttpOnly` cookies (`admin_access_token`, `SameSite=Lax`) with mandatory `X-Requested-With: XMLHttpRequest` CSRF enforcement on state-changing requests.
+- **Full Auditability:** Filter orders by `NEEDS_RECONCILIATION`, `PAID`, `DISPENSING`, `DISPENSE_FAILED`, or `EXPIRED`; inspect payment/device event timelines; execute `REFUND_CONFIRMED`, `REFUND_PENDING`, `MANUAL_DISPENSE_APPROVED`, or `INVESTIGATION_NOTE` with required audit reasons.
 
 ---
 
@@ -202,13 +205,16 @@ Vending Machine Prototype/
 │   ├── check_esp32_online.py          # EMQX Cloud heartbeat monitor
 │   └── test_esp32_dispense.py         # Direct MQTT TLS dispense test for VM001
 │
-└── docs/                              # Contracts, guides, CAD drawings & GIFs
+└── docs/                                  # Contracts, guides, CAD drawings & GIFs
+    ├── cad/
+    │   └── 1.SLDPRT                       # SolidWorks 3D mechanical part/assembly model
     ├── images/
-    │   ├── cad-3d-showcase.gif        # 360° 3D CAD & push-rod cutaway animation
-    │   ├── system-flow.gif            # Animated end-to-end architecture flow
-    │   ├── ban-ve-thiet-ke.png        # Multi-view 3D CAD engineering sheet
-    │   ├── esp32-c3.png               # ESP32-C3 board reference
-    │   └── qr-vending-machine-*.png   # Printable QR entry codes
+    │   ├── freshvend-architecture-flow.gif # Full-HD 1920x1080 6-step architecture flow GIF
+    │   ├── cad-3d-showcase.gif            # 360° 3D CAD & push-rod cutaway animation
+    │   ├── system-flow.gif                # Animated end-to-end architecture flow
+    │   ├── ban-ve-thiet-ke.png            # Multi-view 3D CAD engineering sheet
+    │   ├── esp32-c3.png                   # ESP32-C3 board reference
+    │   └── qr-vending-machine-*.png       # Printable QR entry codes
     ├── API_CONTRACT.md
     ├── MQTT_CONTRACT.md
     ├── DEPLOYMENT.md
@@ -298,6 +304,7 @@ python scripts/test_esp32_dispense.py 1 1   # Slot 1, Round 1
 - **[`docs/DEPLOYMENT.md`](./docs/DEPLOYMENT.md)** — Cloud deployment guide (Neon, Render, Vercel, EMQX Cloud)
 - **[`docs/LOCAL_E2E_TEST_GUIDE.md`](./docs/LOCAL_E2E_TEST_GUIDE.md)** — Local end-to-end verification walkthrough
 - **[`docs/SOFTWARE_HANDOVER_REPORT.md`](./docs/SOFTWARE_HANDOVER_REPORT.md)** — Software audit and handover report
+- **[`docs/cad/1.SLDPRT`](./docs/cad/1.SLDPRT)** — SolidWorks 3D mechanical CAD model
 
 ---
 
